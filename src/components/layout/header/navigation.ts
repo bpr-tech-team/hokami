@@ -42,7 +42,6 @@ export type HeaderLabels = {
   closeMenu: string;
   language: string;
   request: string;
-  requestShort: string;
 };
 
 export type HeaderProps = {

@@ -2,7 +2,10 @@ import type { Locale } from "next-intl";
 import type { ComponentProps } from "react";
 import { Link, getPathname } from "@/i18n/navigation";
 import { NavigationMenuLink } from "@/components/ui/navigation-menu";
-import { LanguageSwitch } from "@/components/navigation/language-switch";
+import {
+  LanguageSwitch,
+  type LanguageSwitchProps,
+} from "@/components/navigation/language-switch";
 import type { SiteLocation } from "@/hooks/use-site-location";
 import { getHeaderLinkState, type HeaderItem } from "./navigation";
 
@@ -54,24 +57,10 @@ export function HeaderNavLink({
 }
 
 export function HeaderLanguageSwitch({
-  locale,
-  label,
   location,
-  onNavigate,
-}: {
-  locale: Locale;
-  label: string;
-  location: SiteLocation;
-  onNavigate?: () => void;
-}) {
+  ...props
+}: LanguageSwitchProps & { location: SiteLocation }) {
   const href = `${location.pathname}${location.search}${location.hash}`;
 
-  return (
-    <LanguageSwitch
-      locale={locale}
-      label={label}
-      href={href}
-      onNavigate={onNavigate}
-    />
-  );
+  return <LanguageSwitch {...props} href={href} />;
 }

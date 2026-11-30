@@ -17,7 +17,6 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         closeMenu: t("closeMenu"),
         language: t("language"),
         request: t("request"),
-        requestShort: t("requestShort"),
       }}
       items={headerNavigation.map((item) => ({
         ...item,

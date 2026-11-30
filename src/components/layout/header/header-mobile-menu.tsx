@@ -50,6 +50,7 @@ export function HeaderMobileMenu({
   desktopLogoRef: RefObject<HTMLAnchorElement | null>;
 }) {
   const [open, setOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => () => setSiteModalOpen("navigation", false), []);
@@ -57,7 +58,10 @@ export function HeaderMobileMenu({
   useEffect(() => {
     const media = window.matchMedia(HEADER_DESKTOP_QUERY);
     const closeOnDesktop = () => {
-      if (media.matches) setOpen(false);
+      if (media.matches) {
+        setOpen(false);
+        setLanguageOpen(false);
+      }
     };
     media.addEventListener("change", closeOnDesktop);
     return () => media.removeEventListener("change", closeOnDesktop);
@@ -69,18 +73,21 @@ export function HeaderMobileMenu({
 
   return (
     <HeaderCompactControls>
-      <HeaderRequestLink
+      <HeaderLanguageSwitch
+        variant="dropdown"
         locale={locale}
+        label={labels.language}
         location={location}
-        compact
-        showIcon={false}
-      >
-        {labels.requestShort}
-      </HeaderRequestLink>
+        open={languageOpen}
+        onOpenChange={setLanguageOpen}
+      />
       <Sheet
         open={open}
         onOpenChange={(nextOpen) => {
-          if (nextOpen) setSiteModalOpen("navigation", true);
+          if (nextOpen) {
+            setLanguageOpen(false);
+            setSiteModalOpen("navigation", true);
+          }
           setOpen(nextOpen);
         }}
         onOpenChangeComplete={(nextOpen) =>
@@ -115,15 +122,6 @@ export function HeaderMobileMenu({
           <HeaderBar className="h-16 shrink-0">
             <HeaderLogo label={labels.home} onNavigate={closeMenu} />
             <HeaderCompactControls>
-              <HeaderRequestLink
-                locale={locale}
-                location={location}
-                compact
-                showIcon={false}
-                onClick={closeMenu}
-              >
-                {labels.requestShort}
-              </HeaderRequestLink>
               <SheetClose
                 render={
                   <Button
