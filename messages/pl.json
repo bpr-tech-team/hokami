@@ -184,7 +184,7 @@
       "med": {
         "name": "Technika medyczna",
         "description": "Identyfikowalność aż do pojedynczego komponentu oraz zapisy spełniające wymagania jednostki notyfikowanej.",
-        "focus": "ISO 13485"
+        "focus": ""
       },
       "rail": {
         "name": "Kolejnictwo",
@@ -203,7 +203,8 @@
       },
       "auto": {
         "name": "Motoryzacja",
-        "description": "Produkcja seryjna z pełną identyfikowalnością i dokumentacją na poziomie PPAP."
+        "description": "Produkcja seryjna z pełną identyfikowalnością i dokumentacją na poziomie PPAP.",
+        "focus": ""
       }
     }
   },

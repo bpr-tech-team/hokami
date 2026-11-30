@@ -184,7 +184,7 @@
       "med": {
         "name": "Lääketieteellinen tekniikka",
         "description": "Jäljitettävyys yksittäiseen komponenttiin asti sekä ilmoitetun laitoksen vaatimukset täyttävät asiakirjat.",
-        "focus": "ISO 13485"
+        "focus": ""
       },
       "rail": {
         "name": "Raideliikenne",
@@ -203,7 +203,8 @@
       },
       "auto": {
         "name": "Autoteollisuus",
-        "description": "Sarjatuotantoa täydellä jäljitettävyydellä ja PPAP-tason dokumentaatiolla."
+        "description": "Sarjatuotantoa täydellä jäljitettävyydellä ja PPAP-tason dokumentaatiolla.",
+        "focus": ""
       }
     }
   },

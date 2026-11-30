@@ -184,7 +184,7 @@
       "med": {
         "name": "Zdravotnická technika",
         "description": "Dohledatelnost až na jednotlivou součástku a záznamy, které projdou notifikovanou osobou.",
-        "focus": "ISO 13485"
+        "focus": ""
       },
       "rail": {
         "name": "Železniční doprava",
@@ -203,7 +203,8 @@
       },
       "auto": {
         "name": "Automobilový průmysl",
-        "description": "Sériová výroba s plnou dohledatelností a dokumentací na úrovni PPAP."
+        "description": "Sériová výroba s plnou dohledatelností a dokumentací na úrovni PPAP.",
+        "focus": ""
       }
     }
   },

@@ -184,7 +184,7 @@
       "med": {
         "name": "Medical",
         "description": "Traceability down to each component and records that meet notified body requirements.",
-        "focus": "ISO 13485"
+        "focus": ""
       },
       "rail": {
         "name": "Railway",
@@ -203,7 +203,8 @@
       },
       "auto": {
         "name": "Automotive",
-        "description": "Series production with full traceability and PPAP-level documentation."
+        "description": "Series production with full traceability and PPAP-level documentation.",
+        "focus": ""
       }
     }
   },
